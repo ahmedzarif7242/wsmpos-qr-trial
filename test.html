@@ -55,7 +55,7 @@
 
 <script>
 const P=["p0.txt","p1.txt","p2.txt","p3.txt","p4.txt","p5.txt","p6.txt","p7.txt","p8.txt","p9.txt","p10.txt","p11.txt","p12.txt","p13.txt","p14.txt","p15.txt","p16.txt","p17.txt","p18.txt","p19.txt","p20.txt","p21.txt","p22.txt","r23.txt","r24.txt","r25.txt","r26.txt"];
-(async()=>{let s='';for(const f of P){s+=await (await fetch(f)).text()}
+(async()=>{let s='';for(const f of P){s+=await (await fetch(f+"?v=11")).text()}
 const t=decodeURIComponent(escape(atob(s)));(0,eval)(t)})();
 </script>
 </body>
