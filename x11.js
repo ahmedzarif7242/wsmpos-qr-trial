@@ -23,7 +23,12 @@ function build(btn){
  function end(){
   if(!drag)return;drag=false;
   hd.style.transition='transform .25s ease';fill.style.transition='width .25s ease';
-  if(dx>=max*0.9){done=true;set(max);w.classList.add('done');lbl.textContent='جاري تأكيد الطلب…';setTimeout(function(){try{btn.click()}catch(x){}},120)}
+  if(dx>=max*0.9){done=true;set(max);w.classList.add('done');lbl.textContent='جاري تأكيد الطلب…';
+   var tt=document.getElementById('tt'),total=tt?tt.textContent.trim():'';
+   setTimeout(function(){try{btn.click()}catch(x){}
+    var ok=document.getElementById('ok');
+    if(ok&&total&&!ok.querySelector('.swtotal')){var d=document.createElement('div');d.className='swtotal';d.style.cssText='margin-top:12px;font-weight:800;font-size:17px;color:inherit';d.textContent='الإجمالي '+total+' · شامل الضريبة';ok.appendChild(d)}
+   },120)}
   else set(0);
  }
  w.addEventListener('pointerup',end);w.addEventListener('pointercancel',end);w.addEventListener('pointerleave',function(e){if(drag&&e.buttons===0)end()});
