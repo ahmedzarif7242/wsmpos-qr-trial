@@ -1,0 +1,23 @@
+/* ---- theme palettes ---- */
+html[data-theme="green"]{--g:#1E4D3A;--g2:#2f6f55;--g3:#0f2d22;--cream:#FBF6EC;--sand:#F1E7D3;--ink:#1c2420;--mut:#6d756f;--acc:#E8A33D;--red:#D8483B}
+html[data-theme="cream"]{--g:#8A4B2A;--g2:#B4693C;--g3:#4A2413;--cream:#FFF8EE;--sand:#F3E3CE;--ink:#2A1A12;--mut:#7A6656;--acc:#C98B2E;--red:#C0392B}
+html[data-theme="espresso"]{--g:#12100E;--g2:#2A211B;--g3:#000;--cream:#17140F;--sand:#241E18;--ink:#F6EEE2;--mut:#B6A695;--acc:#D9A441;--red:#E0675A}
+html[data-theme="light"]{--g:#0E3B2E;--g2:#1C6B52;--g3:#062018;--cream:#FFFFFF;--sand:#EEF3F0;--ink:#12211C;--mut:#5E6E67;--acc:#EF8F3C;--red:#D0453A}
+html[data-theme="espresso"] body,html[data-theme="espresso"] #app{background:var(--cream)}
+html[data-theme="espresso"] .card,html[data-theme="espresso"] .item,html[data-theme="espresso"] .grp,html[data-theme="espresso"] .form,html[data-theme="espresso"] .line,html[data-theme="espresso"] .chip,html[data-theme="espresso"] .acct .row{background:#221C16;box-shadow:0 2px 0 #100d0a}
+html[data-theme="espresso"] .item b,html[data-theme="espresso"] .info b,html[data-theme="espresso"] .opt span{color:var(--ink)}
+html[data-theme="espresso"] .opt{border-top-color:#2e2620}
+html[data-theme="espresso"] .form input,html[data-theme="espresso"] .form textarea{background:#1b1712;border-color:#332a22;color:var(--ink)}
+html[data-theme="espresso"] .guest{background:#1f3328;color:#9fe3b8}
+html[data-theme="espresso"] .cbar{background:rgba(23,20,15,.94);border-bottom-color:#2a221b}
+html[data-theme="espresso"] .chip{color:#cbbda9}
+html[data-theme="espresso"] .chip.on{background:var(--acc);color:#17140F}
+.themeBtn{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.18);padding:6px 10px;border-radius:99px;font-size:12px;color:#fff;font-weight:700}
+.sw{width:16px;height:16px;border-radius:50%;border:2px solid #fff3}
+.themes{display:flex;gap:10px;margin:14px 16px 0;flex-wrap:wrap}
+.themes button{flex:1;min-width:70px;border-radius:14px;padding:10px 6px;font-size:12px;font-weight:700;border:2px solid transparent;background:#fff;box-shadow:0 2px 0 #ece3d0}
+.themes button.on{border-color:var(--g)}
+.themes .dotrow{display:flex;gap:4px;justify-content:center;margin-bottom:6px}
+.themes i{width:14px;height:14px;border-radius:50%;display:block}
+html[data-theme="espresso"] .themes button{background:#221C16;color:var(--ink)}
+html[data-theme="espresso"] .themes button.on{border-color:var(--acc)}
