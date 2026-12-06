@@ -1,0 +1,42 @@
+.tips{display:flex;gap:8px}.tips button{flex:1;padding:10px;border-radius:12px;background:var(--sand);font-weight:600;transition:all .25s var(--spring)}
+.tips button.on{background:var(--acc);transform:scale(1.06)}
+.sum{margin:14px 16px 0;padding:6px 4px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;padding:6px 0;color:var(--mut);font-variant-numeric:tabular-nums}
+.sum .t{color:var(--ink);font-weight:800;font-size:19px;border-top:1.5px dashed #d9cdb0;margin-top:6px;padding-top:12px}
+.guest{margin:12px 16px 0;font-size:12.5px;color:#1d7a46;background:#DDF3E6;padding:11px 14px;border-radius:14px;display:flex;gap:8px;align-items:center;animation:cin .5s var(--ease) both}
+.ok-scr{position:fixed;inset:0;background:linear-gradient(160deg,#2f6f55,var(--g) 55%,var(--g3));z-index:70;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center;padding:30px;opacity:0;pointer-events:none;transition:opacity .4s}
+.ok-scr.on{opacity:1;pointer-events:auto}
+.ok-scr svg.ck{width:120px;height:120px}
+.ok-scr circle{stroke:#fff;stroke-width:5;fill:none;stroke-dasharray:300;stroke-dashoffset:300}
+.ok-scr path{stroke:#fff;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
+.ok-scr.on circle{animation:dr .7s .1s forwards}.ok-scr.on path{animation:dr .5s .7s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.ok-scr h2{font-size:28px;margin-top:20px}.ok-scr p{opacity:.86;margin-top:8px;line-height:1.8;position:relative}
+.ok-scr .no{font-size:44px;font-weight:800;color:var(--acc);margin-top:6px}
+.ok-scr button{margin-top:26px;background:#fff;color:var(--g);padding:14px 28px;border-radius:16px;font-weight:800;position:relative}
+.conf{position:absolute;width:9px;height:14px;top:-20px;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-100px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;z-index:90;transition:transform .45s var(--spring);max-width:90%}
+.toast.on{transform:translate(-50%,0)}
+.demo{font-size:11px;text-align:center;color:var(--mut);padding:26px 20px 8px;line-height:1.8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}.cc,.item{opacity:1;transform:none}}
+
+
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--acc),#7CF0B1);z-index:80;width:0;transition:width .1s linear;border-radius:0 3px 3px 0}
+.cbar.scrolled{box-shadow:0 8px 20px rgba(30,77,58,.1)}
+.item{animation:none!important;opacity:0;transform:translateY(22px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.item.in{opacity:1;transform:none}
+.searchwrap{padding:6px 16px 10px}
+.searchwrap input{width:100%;border:1.5px solid #e6dcc6;background:#fff;border-radius:14px;padding:12px 40px 12px 14px;font:inherit;outline:0}
+.searchwrap{position:relative}
+.searchwrap::after{content:"⌕";position:absolute;top:50%;right:30px;transform:translateY(-50%);font-size:19px;color:var(--mut)}
+.lt{background:rgba(255,255,255,.2);padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700;color:#fff}
+.acct{display:flex;flex-direction:column;align-items:center;padding:26px 20px;text-align:center}
+.avatar{width:74px;height:74px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-size:30px;margin-bottom:12px}
+.acct p{color:var(--mut);font-size:13.5px;line-height:1.8;margin-top:6px}
+.acct .row{width:100%;background:#fff;border-radius:16px;padding:14px;display:flex;justify-content:space-between;margin-top:10px;font-size:14px}
+.acct .row b{color:var(--g)}
+.ok2{width:100%;margin-top:16px;background:var(--g);color:#fff;padding:14px;border-radius:16px;font-weight:800}
+.note{font-size:11.5px;color:var(--mut);margin-top:10px}
+
+.thumb,.sart .ph,.fly,.cc .ph{background-size:cover!important;background-position:center!important}
