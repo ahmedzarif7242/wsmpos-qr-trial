@@ -1,0 +1,1 @@
+# wsmpos-qr-trial
