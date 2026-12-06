@@ -5,3 +5,6 @@ html[data-theme="cream"] .chip.on{background:#1E4D3A}
 html[data-theme="cream"] .plus,html[data-theme="cream"] .add,html[data-theme="cream"] .bar>button{background:#1E4D3A}
 html[data-theme="cream"] .hero{background:linear-gradient(165deg,#357a5e,#1E4D3A 50%,#0F2D22)}
 html[data-theme="light"] .price{color:#0E3B2E}
+/* hero CTA now points at the menu */
+[data-scroll]{font-size:0!important}
+[data-scroll]::after{content:"شوف المنيو ↓";font-size:14px;font-weight:800}
