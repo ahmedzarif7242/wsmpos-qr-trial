@@ -1,0 +1,7 @@
+/* green identity for the cream theme, amber kept for prices */
+html[data-theme="cream"]{--g:#1E4D3A;--g2:#2F6F55;--g3:#0F2D22;--cream:#FFF8EE;--sand:#F3E3CE;--ink:#1c2420;--mut:#6d756f;--acc:#C98B2E}
+html[data-theme="cream"] .price,html[data-theme="cream"] .item .price{color:#1E4D3A}
+html[data-theme="cream"] .chip.on{background:#1E4D3A}
+html[data-theme="cream"] .plus,html[data-theme="cream"] .add,html[data-theme="cream"] .bar>button{background:#1E4D3A}
+html[data-theme="cream"] .hero{background:linear-gradient(165deg,#357a5e,#1E4D3A 50%,#0F2D22)}
+html[data-theme="light"] .price{color:#0E3B2E}
