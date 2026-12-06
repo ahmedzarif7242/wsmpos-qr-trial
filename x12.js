@@ -1,5 +1,5 @@
 ;(function(){
-var CSS='.sheet,.scrim{z-index:9990!important}'
+var CSS='.sheet,.scrim{z-index:9990!important}#ok{z-index:9995!important}'
 +'.msticky{z-index:40!important}'
 +'body.mstk-hide .msticky{visibility:hidden!important;pointer-events:none!important}'
 +'body.mstk-hide #prog{visibility:hidden!important}';
