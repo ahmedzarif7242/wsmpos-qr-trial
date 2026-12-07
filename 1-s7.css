@@ -1,0 +1,93 @@
+/* ============ v3 motion layer ============
+   Additive only: no layout, colour or copy changes.
+   Everything animates transform / opacity (one SVG stroke draw), no libraries.
+   Loaded last so it can layer over s0-s6 and the runtime styles from x10-x13. */
+:root{--eo:cubic-bezier(.22,.9,.28,1);--sp:cubic-bezier(.18,.89,.32,1.02)}
+
+/* ---------- 1. home: cards rise into place as sections scroll in ---------- */
+html.ml-anim #mlist .item{
+  opacity:0!important;transform:translateY(22px) scale(.986)!important;
+  transition:opacity .5s var(--eo),transform .62s var(--eo)!important;
+  will-change:transform,opacity;
+}
+html.ml-anim #mlist .item.in{opacity:1!important;transform:none!important}
+html.ml-anim #mlist .item:active{transform:scale(.972)!important;transition:transform .15s var(--eo)!important}
+
+html.ml-anim #mlist .msec>h3{
+  opacity:0;transform:translateY(12px);
+  transition:opacity .45s var(--eo),transform .52s var(--eo);
+}
+html.ml-anim #mlist .msec>h3.in{opacity:1;transform:none}
+
+/* ---------- 2. category chips ---------- */
+.chip.tap{animation:chipTap .42s var(--sp)}
+@keyframes chipTap{0%{transform:scale(.9)}55%{transform:scale(1.08)}100%{transform:scale(1.05)}}
+
+/* ---------- 3. sheets: spring open, blurred scrim, staged content ---------- */
+.sheet{transition:transform .58s var(--sp)!important;will-change:transform;
+  box-shadow:0 -18px 50px rgba(10,25,19,.28)}
+.sheet.drag{transition:none!important}
+.scrim{transition:opacity .32s var(--eo),backdrop-filter .32s var(--eo)}
+.scrim.on{backdrop-filter:blur(3px)}
+
+/* item sheet: art, title, then each option group, in sequence */
+#psheet.stg .sbody>*{animation:shIn .5s var(--eo) both}
+#psheet.stg .sbody>*:nth-child(2){animation-delay:.05s}
+#psheet.stg .sbody>*:nth-child(3){animation-delay:.1s}
+#psheet.stg .sbody>*:nth-child(4){animation-delay:.15s}
+#psheet.stg .sbody>*:nth-child(5){animation-delay:.19s}
+#psheet.stg .sbody>*:nth-child(n+6){animation-delay:.23s}
+@keyframes shIn{from{opacity:0;transform:translateY(14px)}}
+
+/* option rows answer the tap */
+.opt{transition:background .2s,transform .18s var(--eo)}
+.opt:active{transform:scale(.99)}
+.opt.on .rd{animation:rdPop .38s var(--sp)}
+@keyframes rdPop{0%{transform:scale(.82)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.grp{transition:box-shadow .3s,transform .3s var(--eo)}
+
+/* qty number pops on every change */
+.qty b.pop,#qv.pop{animation:numPop .38s var(--sp)}
+@keyframes numPop{0%{transform:scale(.72)}55%{transform:scale(1.2)}100%{transform:scale(1)}}
+.qty b{display:inline-block}
+
+/* cart sheet: lines and checkout blocks arrive in order, on open only */
+#csheet.stg .sbody .line{animation:lineIn .48s var(--eo) both}
+#csheet.stg .sbody .line:nth-child(2){animation-delay:.045s}
+#csheet.stg .sbody .line:nth-child(3){animation-delay:.09s}
+#csheet.stg .sbody .line:nth-child(4){animation-delay:.135s}
+#csheet.stg .sbody .line:nth-child(n+5){animation-delay:.18s}
+#csheet.stg .sbody .guest{animation:shIn .5s var(--eo) .1s both}
+#csheet.stg .sbody .form{animation:shIn .55s var(--eo) .16s both}
+#csheet.stg .sbody .sum{animation:shIn .55s var(--eo) .24s both}
+#csheet.stg .sbody .empty{animation:shIn .5s var(--eo) both}
+@keyframes lineIn{from{opacity:0;transform:translateY(12px)}}
+
+/* totals answer a change without moving layout */
+.sum .t span:last-child,.sum div.pop span:last-child{display:inline-block}
+.sum .t span:last-child.pop{animation:numPop .42s var(--sp)}
+
+/* ---------- 4. success moment ---------- */
+#ok.on .ck{animation:ckIn .55s var(--sp) both}
+#ok.on h2{animation:okUp .5s var(--eo) .34s both}
+#ok.on .no{animation:okPop .55s var(--sp) .44s both}
+#ok.on p{animation:okUp .5s var(--eo) .56s both}
+#ok.on #again{animation:okUp .5s var(--eo) .66s both}
+@keyframes ckIn{from{opacity:0;transform:scale(.62)}}
+@keyframes okUp{from{opacity:0;transform:translateY(14px)}}
+@keyframes okPop{0%{opacity:0;transform:scale(.7)}60%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+.ok-ring{position:fixed;border-radius:50%;border:2px solid rgba(255,255,255,.55);pointer-events:none;z-index:71;
+  animation:okRing 1.7s var(--eo) both}
+@keyframes okRing{0%{opacity:.65;transform:scale(.9)}70%{opacity:.12}100%{opacity:0;transform:scale(1.75)}}
+
+/* ---------- 5. small tactile details ---------- */
+.bar>button:active{transform:scale(.985)}
+.bar>button{transition:transform .16s var(--eo)}
+.plus{will-change:transform}
+.toast{will-change:transform}
+
+@media (prefers-reduced-motion:reduce){
+  html.ml-anim #mlist .item{opacity:1!important;transform:none!important}
+  html.ml-anim #mlist .msec>h3{opacity:1;transform:none}
+  .ok-ring{display:none}
+}
